@@ -44,7 +44,10 @@ Restart Spacemacs (=SPC q r=) or resynchronize with =SPC f e R=.
 |------------------+------------------------------------|
 | layers.el        | Additional layers (git/magit)      |
 | config.el        | Layer configuration and variables  |
-| funcs.el         | Custom functions                   |
+| funcs.el         | Loads the function module files    |
+| debugging.el     | my-config/debug-* diagnostics      |
+| testing.el       | my-config/ert-run test runner      |
+| complexity.el    | my-config/elisp-* nesting tool     |
 | keybindings.el   | Custom key bindings                |
 | packages.el      | Packages declared by the layer     |
 | local/           | Local packages shipped with layer  |
