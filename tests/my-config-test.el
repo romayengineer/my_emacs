@@ -216,4 +216,49 @@ source against this regression."
     (should (string-match-p "my-config env:" report))
     (should (string-match-p "Active theme:" report))))
 
+;;; --- Elisp complexity ---
+
+(ert-deftest my-config/elisp-depth-simple ()
+  "A simple defun has maximum nesting depth 2."
+  (with-temp-buffer
+    (emacs-lisp-mode)
+    (insert "(defun f (x) (+ x 1))")
+    (should (= (car (my-config/elisp-max-depth)) 2))))
+
+(ert-deftest my-config/elisp-depth-nested ()
+  "Deeply nested forms report the correct maximum depth."
+  (with-temp-buffer
+    (emacs-lisp-mode)
+    (insert "(defun f (x) (if x (mapcar (lambda (y) (+ y 1)) xs) nil))")
+    ;; defun=1 if=2 mapcar=3 lambda=4 (+)=5
+    (should (= (car (my-config/elisp-max-depth)) 5))))
+
+(ert-deftest my-config/elisp-depth-ignores-strings-comments-chars ()
+  "Parens in strings, comments and char literals are not counted."
+  (with-temp-buffer
+    (emacs-lisp-mode)
+    (insert "(defun f ()\n"
+            "  ;(((((((\n"
+            "  (concat \"((((((((((((((\")\n"
+            "  (char-code ?\\()\n"
+            "  (+ 1 2))")
+    (should (= (car (my-config/elisp-max-depth)) 2))))
+
+(ert-deftest my-config/elisp-depth-region ()
+  "Only the given region is measured."
+  (with-temp-buffer
+    (emacs-lisp-mode)
+    (insert "(a (b)) (c (d (e)))")
+    (let ((start (save-excursion
+                   (goto-char (point-min))
+                   (search-forward "(c")
+                   (match-beginning 0))))
+      (should (= (car (my-config/elisp-max-depth start (point-max))) 3)))))
+
+(ert-deftest my-config/elisp-depth-empty ()
+  "An empty buffer has depth 0 and no position."
+  (with-temp-buffer
+    (emacs-lisp-mode)
+    (should (equal (my-config/elisp-max-depth) '(0 . nil)))))
+
 ;;; my-config-test.el ends here
