@@ -42,6 +42,7 @@ Restart Spacemacs (=SPC q r=) or resynchronize with =SPC f e R=.
 
 | File             | Purpose                            |
 |------------------+------------------------------------|
+| layers.el        | Additional layers (git/magit)      |
 | config.el        | Layer configuration and variables  |
 | funcs.el         | Custom functions                   |
 | keybindings.el   | Custom key bindings                |
