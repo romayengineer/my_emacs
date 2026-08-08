@@ -4,10 +4,11 @@
 
 This repo is a **Spacemacs configuration layer** named `my-config` plus
 documentation for GNU Emacs / Spacemacs. The repo root IS the layer:
-`config.el`, `funcs.el`, `keybindings.el`, `packages.el` are loaded by
-Spacemacs; `funcs.el` is an aggregator that loads `debugging.el`,
-`testing.el`, and `complexity.el`. `local/` holds local packages (the
-`opencode-tui` theme).
+`config.el`, `layers.el`, `funcs.el`, `keybindings.el`, `packages.el` are
+loaded by Spacemacs; `layers.el` declares the `git`/`lsp` layers via
+`my-config-enable-git`/`my-config-enable-lsp`. `funcs.el` is an
+aggregator that loads `debugging.el`, `testing.el`, and `complexity.el`.
+`local/` holds local packages (the `opencode-tui` theme).
 
 ## Scope rules
 

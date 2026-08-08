@@ -8,6 +8,7 @@
 ;; Spacemacs API used by the layer is stubbed here.
 
 (require 'ert)
+(require 'cl-lib)
 
 ;;; --- Paths ---
 
@@ -22,22 +23,24 @@
 
 ;;; --- Spacemacs API stubs ---
 
-(defvar my-config-test-declared-layers 'unset
-  "Records layers passed to the stubbed `declare-layer-dependencies'.")
+(defvar my-config-test-declared-layers nil
+  "Accumulated layers passed to the stubbed `declare-layer-dependencies'.")
 
 (defun configuration-layer/declare-layer-dependencies (layer-names)
   "Stub for the Spacemacs API used by `layers.el'."
-  (setq my-config-test-declared-layers layer-names))
+  (dolist (l layer-names)
+    (cl-pushnew l my-config-test-declared-layers)))
 
 ;;; --- Test helpers ---
 
 (defun my-config-test/reset-layer-vars ()
   "Unbind layer variables and reset global state between tests."
-  (dolist (v '(my-config-font-size my-config-enable-wheel my-config-enable-git))
+  (dolist (v '(my-config-font-size my-config-enable-wheel
+               my-config-enable-git my-config-enable-lsp))
     (when (boundp v) (makunbound v)))
   (when (boundp 'mouse-wheel-mode)
     (mouse-wheel-mode -1))
-  (setq my-config-test-declared-layers 'unset))
+  (setq my-config-test-declared-layers nil))
 
 (defun my-config-test/make-scenario (env-alist)
   "Create a temp dir with copies of `config.el' and `layers.el'.
@@ -101,7 +104,7 @@ in the scenario dir, or nil for a dir without `env.el'. Return the dir."
         (progn
           (my-config-test/reset-layer-vars)
           (my-config-test/load-layers dir)
-          (should (equal my-config-test-declared-layers '(git))))
+          (should (member 'git my-config-test-declared-layers)))
       (delete-directory dir t))))
 
 (ert-deftest my-config/layers-el-env-disables-git ()
@@ -111,7 +114,29 @@ in the scenario dir, or nil for a dir without `env.el'. Return the dir."
         (progn
           (my-config-test/reset-layer-vars)
           (my-config-test/load-layers dir)
-          (should (eq my-config-test-declared-layers 'unset)))
+          (should (not (member 'git my-config-test-declared-layers)))
+          (should (member 'lsp my-config-test-declared-layers)))
+      (delete-directory dir t))))
+
+(ert-deftest my-config/layers-el-declares-lsp-by-default ()
+  "Without an `env.el', the lsp layer is declared."
+  (let ((dir (my-config-test/make-scenario nil)))
+    (unwind-protect
+        (progn
+          (my-config-test/reset-layer-vars)
+          (my-config-test/load-layers dir)
+          (should (member 'lsp my-config-test-declared-layers)))
+      (delete-directory dir t))))
+
+(ert-deftest my-config/layers-el-env-disables-lsp ()
+  "`my-config-enable-lsp' nil in `env.el' skips the lsp layer."
+  (let ((dir (my-config-test/make-scenario '((my-config-enable-lsp . nil)))))
+    (unwind-protect
+        (progn
+          (my-config-test/reset-layer-vars)
+          (my-config-test/load-layers dir)
+          (should (not (member 'lsp my-config-test-declared-layers)))
+          (should (member 'git my-config-test-declared-layers)))
       (delete-directory dir t))))
 
 ;;; --- packages.el ---

@@ -2,11 +2,15 @@
 ;;
 ;; Declares additional layers the my-config layer depends on.
 ;;
-;; The `git' layer (magit) is enabled by default. Disable it by setting
-;; `my-config-enable-git' to nil in the gitignored `env.el'.
+;; The `git' layer (magit) and the `lsp' layer (lsp-mode) are enabled by
+;; default. Disable either by setting `my-config-enable-git' or
+;; `my-config-enable-lsp' to nil in the gitignored `env.el'.
 
 (defvar my-config-enable-git t
   "If non-nil, declare the `git' layer (magit support).")
+
+(defvar my-config-enable-lsp t
+  "If non-nil, declare the `lsp' layer (lsp-mode support).")
 
 ;; Load personal overrides from `env.el' (gitignored) before deciding
 ;; which layers to declare.
@@ -19,3 +23,6 @@
 
 (when my-config-enable-git
   (configuration-layer/declare-layer-dependencies '(git)))
+
+(when my-config-enable-lsp
+  (configuration-layer/declare-layer-dependencies '(lsp)))
