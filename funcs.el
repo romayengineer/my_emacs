@@ -9,6 +9,10 @@
 ;; diagnosed without losing the offending output. Invoke them interactively
 ;; (M-x my-config/debug-...) or from `dotspacemacs/user-config'.
 
+(defconst my-config/layer-dir
+  (file-name-directory (or load-file-name default-directory))
+  "Root of the my-config layer (this repository).")
+
 (defvar my-config/debug-log-dir
   (expand-file-name "my-config-debug/" temporary-file-directory)
   "Directory where `my-config/debug-*' output is written.")
@@ -108,3 +112,30 @@ single buffer name or a list of them."
   (setq message-log-max t)
   (message "debug-on-error=%S message-log-max=%S"
            debug-on-error message-log-max))
+
+(defun my-config/ert-run ()
+  "Run the my-config ERT test suite and show results in the *ert* buffer.
+
+Loads `tests/my-config-test.el' from the layer, then runs every test
+with selector `t'. The *ert* buffer shows the pass/fail summary, e.g.
+\"Ran 12 tests, 12 results as expected, 0 unexpected\".
+
+The test file stubs `configuration-layer/declare-layer-dependencies'
+for the duration of the run; the original definition is restored
+afterwards."
+  (interactive)
+  (require 'ert)
+  (let ((test-file (expand-file-name "tests/my-config-test.el"
+                                     my-config/layer-dir))
+        (real-declare (and (fboundp 'configuration-layer/declare-layer-dependencies)
+                           (symbol-function
+                            'configuration-layer/declare-layer-dependencies))))
+    (unless (file-exists-p test-file)
+      (user-error "Test file not found: %s" test-file))
+    (unwind-protect
+        (progn
+          (load test-file nil t)
+          (ert-run-tests-interactively t))
+      (if real-declare
+          (fset 'configuration-layer/declare-layer-dependencies real-declare)
+        (fmakunbound 'configuration-layer/declare-layer-dependencies)))))
