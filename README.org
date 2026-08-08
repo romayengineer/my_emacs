@@ -1,0 +1,49 @@
+#+TITLE: my-config layer
+
+Personal Spacemacs configuration layer. It ships the =opencode-tui= theme
+(a port of the [[https://opencode.ai][opencode]] TUI palette) and holds personal
+functions, keybindings and configuration.
+
+* Install
+
+Clone the repository into the Spacemacs private directory (one-time):
+
+#+BEGIN_SRC sh
+  git clone https://github.com/romayengineer/my_emacs ~/.emacs.d/private/my-config
+#+END_SRC
+
+To use the =opencode-tui= theme, make it the first theme in
+=dotspacemacs-themes=:
+
+#+BEGIN_SRC emacs-lisp
+  (setq-default dotspacemacs-themes '(opencode-tui ...))
+#+END_SRC
+
+Then add the layer to =dotspacemacs-configuration-layers= in =~/.spacemacs=:
+
+#+BEGIN_SRC emacs-lisp
+  (defun dotspacemacs/layers ()
+    (setq-default dotspacemacs-configuration-layers
+      '(
+        my-config
+        ;; ... other layers
+        )))
+#+END_SRC
+
+Restart Spacemacs (=SPC q r=) or resynchronize with =SPC f e R=.
+
+* Update
+
+#+BEGIN_SRC sh
+  cd ~/.emacs.d/private/my-config && git pull
+#+END_SRC
+
+* Layout
+
+| File             | Purpose                            |
+|------------------+------------------------------------|
+| config.el        | Layer configuration and variables  |
+| funcs.el         | Custom functions                   |
+| keybindings.el   | Custom key bindings                |
+| packages.el      | Packages declared by the layer     |
+| local/           | Local packages shipped with layer  |

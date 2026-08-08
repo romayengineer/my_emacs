@@ -1,0 +1,34 @@
+# AGENTS.md
+
+## Purpose
+
+This repo is a **Spacemacs configuration layer** named `my-config` plus
+documentation for GNU Emacs / Spacemacs. The repo root IS the layer:
+`config.el`, `funcs.el`, `keybindings.el`, `packages.el` are loaded by
+Spacemacs; `local/` holds local packages (the `opencode-tui` theme).
+
+## Scope rules
+
+- Emacs Lisp here must be valid Spacemacs layer code (layer variables,
+  `defun <layer>/<func>`, `spacemacs/set-leader-keys`).
+- Docs must stay accurate against the current Spacemacs develop branch and
+  the Emacs release it targets; Spacemacs conventions (`SPC` leader key,
+  `dotspacemacs-*` variables) change — verify before writing.
+- The `opencode-tui` theme ports the opencode TUI palette; if that palette
+  changes upstream, update `local/opencode-tui-theme/opencode-tui-theme.el`.
+
+## Install / layout
+
+- Installed at `~/.emacs.d/private/my-config` (symlink to this repo) and
+  enabled via `my-config` in `dotspacemacs-configuration-layers`.
+- Theme package: `(opencode-tui-theme :location local)` declared in
+  `packages.el`; `opencode-tui` is first in `dotspacemacs-themes`.
+- See `README.org` for the full install/update instructions.
+
+## State
+
+- Git repo on `main`, remote `origin` = `git@github.com:romayengineer/my_emacs.git`.
+- No tests or linters. To sanity-check an `.el` change, byte-compile with:
+  `emacs -Q --batch -f batch-byte-compile <file>.el`
+- If tooling is ever added (e.g. an Org/Markdown linter), record the exact
+  commands here.
