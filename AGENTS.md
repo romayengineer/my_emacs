@@ -28,7 +28,11 @@ Spacemacs; `local/` holds local packages (the `opencode-tui` theme).
 ## State
 
 - Git repo on `main`, remote `origin` = `git@github.com:romayengineer/my_emacs.git`.
-- No tests or linters. To sanity-check an `.el` change, byte-compile with:
+- Tests use the built-in ERT framework in `tests/my-config-test.el`. Run with:
+  `emacs -Q --batch -L <repo-root> -l tests/my-config-test.el -f ert-run-tests-batch-and-exit`
+  Tests run under `emacs -Q` (no Spacemacs); the one Spacemacs API the layer
+  uses is stubbed in the test file.
+- To sanity-check an `.el` change, byte-compile with:
   `emacs -Q --batch -f batch-byte-compile <file>.el`
 - If tooling is ever added (e.g. an Org/Markdown linter), record the exact
   commands here.

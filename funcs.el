@@ -55,19 +55,19 @@ single buffer name or a list of them."
                   nil t)
             (push (format "%s: %s" bname (string-trim (match-string 0))) hits)))))
     (if hits
-        (progn
+        (let ((hits (nreverse hits)))
           (message "Found %d hits:\n%s"
-                   (length hits) (mapconcat #'identity (nreverse hits) "\n"))
+                   (length hits) (mapconcat #'identity hits "\n"))
           hits)
       (message "No warning/error lines found in %s."
                (mapconcat #'identity buffers ", "))
       nil)))
 
 (defun my-config/debug-report ()
-  "Print a summary of the runtime environment useful for debugging."
+  "Print and return a summary of the runtime environment for debugging."
   (interactive)
-  (message "%s"
-           (mapconcat
+  (let ((report
+         (mapconcat
             #'identity
             (list
              (format "Emacs: %s (%s)" emacs-version system-type)
@@ -98,6 +98,8 @@ single buffer name or a list of them."
                          (spacemacs//get-theme-package-directory 'opencode-tui)
                        "n/a")))
             "\n")))
+    (message "%s" report)
+    report))
 
 (defun my-config/debug-on ()
   "Enable `debug-on-error' and unbounded message logging for debugging."
