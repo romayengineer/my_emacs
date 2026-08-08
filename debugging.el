@@ -35,22 +35,37 @@ Return the path written."
     (message "Debug log written to %s" path)
     path))
 
+(defun my-config/dump-buffer-to-log (&optional buffer file)
+  "Dump BUFFER's contents to a .log file and return the path written.
+
+BUFFER defaults to the current buffer. The filename is derived from the
+buffer name (unsafe characters stripped) plus `.log', e.g. *Messages*
+becomes Messages.log. FILE, if given, overrides that filename. The file
+is written to `my-config/debug-log-dir', creating the directory if
+needed."
+  (interactive)
+  (let* ((buffer (or buffer (current-buffer)))
+         (name (buffer-name buffer))
+         (safe-name (replace-regexp-in-string "[^A-Za-z0-9._-]+" "" name))
+         (safe-name (if (string-empty-p safe-name) "buffer" safe-name))
+         (path (expand-file-name (or file (concat safe-name ".log"))
+                                 my-config/debug-log-dir)))
+    (make-directory my-config/debug-log-dir t)
+    (with-temp-file path
+      (insert (with-current-buffer buffer (buffer-string))))
+    (message "Dumped buffer %s to %s" name path)
+    path))
+
 (defun my-config/copy-messages-to-file (&optional file)
   "Write the *Messages* buffer to FILE and return the path written.
 
-FILE defaults to `messages.log' in `my-config/debug-log-dir', creating
-the directory if needed."
+FILE defaults to `Messages.log' in `my-config/debug-log-dir' (derived
+from the buffer name), creating the directory if needed."
   (interactive)
   (let ((buffer (get-buffer "*Messages*")))
     (unless buffer
       (user-error "No *Messages* buffer"))
-    (let ((path (expand-file-name (or file "messages.log")
-                                  my-config/debug-log-dir)))
-      (make-directory (file-name-directory path) t)
-      (with-temp-file path
-        (insert (with-current-buffer buffer (buffer-string))))
-      (message "Messages copied to %s" path)
-      path)))
+    (my-config/dump-buffer-to-log buffer file)))
 
 (defun my-config/debug-grep-warnings (&optional buffer)
   "Show lines mentioning warnings or errors in BUFFER.

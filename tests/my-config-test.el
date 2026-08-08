@@ -216,6 +216,47 @@ source against this regression."
     (should (string-match-p "my-config env:" report))
     (should (string-match-p "Active theme:" report))))
 
+(ert-deftest my-config/dump-buffer-to-log-writes-file ()
+  "`my-config/dump-buffer-to-log' writes the buffer content to a .log file."
+  (let ((my-config/debug-log-dir (make-temp-file "my-config-test-log-" t)))
+    (unwind-protect
+        (with-temp-buffer
+          (insert "line one\nline two\n")
+          (let ((path (my-config/dump-buffer-to-log (current-buffer))))
+            (should (file-exists-p path))
+            (should (string-suffix-p ".log" path))
+            (with-temp-buffer
+              (insert-file-contents path)
+              (should (equal (buffer-string) "line one\nline two\n")))))
+      (delete-directory my-config/debug-log-dir t))))
+
+(ert-deftest my-config/dump-buffer-to-log-sanitizes-name ()
+  "Unsafe buffer-name characters are stripped from the log filename."
+  (let ((my-config/debug-log-dir (make-temp-file "my-config-test-log-" t)))
+    (unwind-protect
+        (with-temp-buffer
+          (rename-buffer "*My * Buffer*")
+          (let ((path (my-config/dump-buffer-to-log (current-buffer))))
+            (should (file-exists-p path))
+            (should (equal (file-name-nondirectory path) "MyBuffer.log"))))
+      (delete-directory my-config/debug-log-dir t))))
+
+(ert-deftest my-config/copy-messages-to-file-delegates ()
+  "`my-config/copy-messages-to-file' dumps the *Messages* buffer."
+  (let ((my-config/debug-log-dir (make-temp-file "my-config-test-log-" t)))
+    (unwind-protect
+        (with-current-buffer (get-buffer-create "*Messages*")
+          (let ((buffer-read-only nil))
+            (erase-buffer)
+            (insert "msg one\nmsg two\n"))
+          (let ((path (my-config/copy-messages-to-file)))
+            (should (file-exists-p path))
+            (should (equal (file-name-nondirectory path) "Messages.log"))
+            (with-temp-buffer
+              (insert-file-contents path)
+              (should (equal (buffer-string) "msg one\nmsg two\n")))))
+      (delete-directory my-config/debug-log-dir t))))
+
 ;;; --- Elisp complexity ---
 
 (ert-deftest my-config/elisp-depth-simple ()
