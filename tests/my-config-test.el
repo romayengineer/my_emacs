@@ -155,6 +155,29 @@ in the scenario dir, or nil for a dir without `env.el'. Return the dir."
     (should (memq 'opencode-tui custom-enabled-themes))
     (disable-theme 'opencode-tui)))
 
+(ert-deftest my-config/theme-no-nil-face-attributes ()
+  "The theme must not set face attributes to nil.
+
+Emacs 29+ warns at runtime with `nil value is invalid, use
+`unspecified' instead' for nil face attributes (observed for
+trailing-whitespace and which-key-separator-face). Guard the theme
+source against this regression."
+  (let ((theme-file
+         (expand-file-name "local/opencode-tui-theme/opencode-tui-theme.el"
+                           my-config-test-layer-dir))
+        (bad '()))
+    (with-temp-buffer
+      (insert-file-contents theme-file)
+      (goto-char (point-min))
+      (while (re-search-forward
+              ":foreground nil\\|:background nil\\|:underline nil\\|:slant nil\\|:weight nil\\|:height nil"
+              nil t)
+        (push (string-trim
+               (buffer-substring-no-properties (line-beginning-position)
+                                               (line-end-position)))
+              bad)))
+    (should (null bad))))
+
 ;;; --- funcs.el (debug tooling) ---
 
 (load (expand-file-name "funcs.el" my-config-test-layer-dir) nil t)

@@ -134,22 +134,22 @@
    `(company-tooltip-selection ((,class (:background ,ttip-sl :foreground ,base))))
 
 ;;;;; diff
-   `(diff-added ((,class :background nil :foreground ,diff-add)))
-   `(diff-changed ((,class :background nil :foreground ,keyword)))
+   `(diff-added ((,class :background unspecified :foreground ,diff-add)))
+   `(diff-changed ((,class :background unspecified :foreground ,keyword)))
    `(diff-header ((,class :background ,cblk-ln-bg :foreground ,func)))
    `(diff-hunk-header ((,class :background ,diff-ctx-bg :foreground ,diff-ctx)))
-   `(diff-indicator-added ((,class :background nil :foreground ,diff-add)))
-   `(diff-indicator-changed ((,class :background nil :foreground ,keyword)))
-   `(diff-indicator-removed ((,class :background nil :foreground ,diff-rem)))
-   `(diff-removed ((,class :background nil :foreground ,diff-rem)))
+   `(diff-indicator-added ((,class :background unspecified :foreground ,diff-add)))
+   `(diff-indicator-changed ((,class :background unspecified :foreground ,keyword)))
+   `(diff-indicator-removed ((,class :background unspecified :foreground ,diff-rem)))
+   `(diff-removed ((,class :background unspecified :foreground ,diff-rem)))
    `(diff-refine-added ((,class :background ,diff-add :foreground ,bg1)))
    `(diff-refine-changed ((,class :background ,keyword :foreground ,bg1)))
    `(diff-refine-removed ((,class :background ,diff-rem :foreground ,bg1)))
 
 ;;;;; diff-hl
-   `(diff-hl-change ((,class :background ,keyword :foreground nil)))
-   `(diff-hl-delete ((,class :background ,err :foreground nil)))
-   `(diff-hl-insert ((,class :background ,suc :foreground nil)))
+   `(diff-hl-change ((,class :background ,keyword :foreground unspecified)))
+   `(diff-hl-delete ((,class :background ,err :foreground unspecified)))
+   `(diff-hl-insert ((,class :background ,suc :foreground unspecified)))
 
 ;;;;; dired
    `(dired-directory ((,class (:foreground ,func :background ,bg1 :weight bold))))
@@ -296,7 +296,7 @@
    `(rainbow-delimiters-mismatched-face ((,class :foreground ,err :overline t)))
 
 ;;;;; smartparens
-   `(sp-pair-overlay-face ((,class (:background ,highlight :foreground nil))))
+   `(sp-pair-overlay-face ((,class (:background ,highlight :foreground unspecified))))
    `(sp-show-pair-match-face ((,class (:foreground ,mat :weight bold :underline t))))
 
 ;;;;; spaceline / powerline
@@ -328,14 +328,14 @@
    `(which-key-command-description-face ((,class (:foreground ,base))))
    `(which-key-group-description-face ((,class (:foreground ,func))))
    `(which-key-key-face ((,class (:foreground ,keyword :weight bold))))
-   `(which-key-separator-face ((,class (:background nil :foreground ,str))))
+   `(which-key-separator-face ((,class (:background unspecified :foreground ,str))))
    `(which-key-special-key-face ((,class (:background ,func :foreground ,bg1))))
    `(which-key-note-face ((,class (:foreground ,comment))))
 
 ;;;;; other
-   `(trailing-whitespace ((,class :foreground nil :background ,err)))
-   `(whitespace-trailing ((,class :foreground nil :background ,err)))
-   `(whitespace-tab ((,class (:background nil))))
+   `(trailing-whitespace ((,class :foreground unspecified :background ,err)))
+   `(whitespace-trailing ((,class :foreground unspecified :background ,err)))
+   `(whitespace-tab ((,class (:background unspecified))))
    `(undo-tree-visualizer-current-face ((,class :foreground ,func)))
    `(undo-tree-visualizer-default-face ((,class :foreground ,base)))
    `(undo-tree-visualizer-register-face ((,class :foreground ,comp)))
@@ -344,7 +344,7 @@
    `(custom-variable-tag ((,class (:foreground ,func))))
    `(custom-group-tag ((,class (:foreground ,func))))
    `(ac-completion-face ((,class (:underline t :foreground ,func))))
-   `(flx-highlight-face ((,class (:foreground ,comp :underline nil))))
+   `(flx-highlight-face ((,class (:foreground ,comp :underline unspecified))))
    `(highlight-indentation-face ((,class (:background ,comment-bg))))
    `(header-line ((,class (:background ,bg2 :foreground ,base-dim))))
    `(minibuffer-prompt ((,class (:foreground ,func))))

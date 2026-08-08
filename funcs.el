@@ -42,6 +42,23 @@ Return the path written."
     (message "Debug log written to %s" path)
     path))
 
+(defun my-config/copy-messages-to-file (&optional file)
+  "Write the *Messages* buffer to FILE and return the path written.
+
+FILE defaults to `messages.log' in `my-config/debug-log-dir', creating
+the directory if needed."
+  (interactive)
+  (let ((buffer (get-buffer "*Messages*")))
+    (unless buffer
+      (user-error "No *Messages* buffer"))
+    (let ((path (expand-file-name (or file "messages.log")
+                                  my-config/debug-log-dir)))
+      (make-directory (file-name-directory path) t)
+      (with-temp-file path
+        (insert (with-current-buffer buffer (buffer-string))))
+      (message "Messages copied to %s" path)
+      path)))
+
 (defun my-config/debug-grep-warnings (&optional buffer)
   "Show lines mentioning warnings or errors in BUFFER.
 BUFFER defaults to the *Messages* and *Warnings* buffers and may be a
