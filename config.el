@@ -12,3 +12,13 @@
 ;; Example:
 ;; (setq-default tab-width 4)
 ;; (add-hook 'prog-mode-hook #'display-line-numbers-mode)
+
+;; --- Mouse wheel ---
+;; Enable wheel-up / wheel-down scrolling with a predictable amount:
+;; one line per wheel step (shift = 5 lines, control = whole page).
+(require 'mwheel)
+(mouse-wheel-mode 1)
+(setq mouse-wheel-scroll-amount '(1 ((shift) . 5) ((control) . nil)))
+(setq mouse-wheel-progressive-speed nil)
+(when (boundp 'mouse-wheel-follow-mouse)
+  (setq mouse-wheel-follow-mouse t))
